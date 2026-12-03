@@ -1,0 +1,30 @@
+.admin{background:radial-gradient(circle at 20% 0%,#1a0f2e 0%,var(--bg) 55%)}
+.admin-wrap{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.admin-side{margin:1rem;padding:1.2rem;display:flex;flex-direction:column;gap:.4rem;position:sticky;top:1rem;height:calc(100vh - 2rem);overflow:auto}
+.admin-brand{font-family:"Orbitron",sans-serif;color:var(--neon);font-weight:800;letter-spacing:.12em;margin-bottom:.8rem}
+.admin-side nav{display:flex;flex-direction:column;gap:.2rem}
+.admin-side nav a{padding:.45rem .7rem;border-radius:10px;color:var(--text);font-size:.92rem}
+.admin-side nav a.active,.admin-side nav a:hover{background:rgba(168,85,247,.18);color:#fff}
+.admin-main{padding:2rem 2rem 3rem}
+.admin-main h1{font-size:1.6rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1rem 0}
+.stat{padding:1.1rem;text-align:center}
+.stat strong{display:block;font-size:1.8rem;color:var(--neon);font-family:"Orbitron",sans-serif}
+.stat span{color:var(--muted);font-size:.9rem}
+.form{padding:1.3rem;display:flex;flex-direction:column;gap:.9rem}
+.form label{display:flex;flex-direction:column;gap:.35rem;font-size:.92rem;color:#e4def5}
+.form input[type=text],.form input[type=number],.form input[type=datetime-local],.form input:not([type]),.form textarea,.form select,.form input[name]:not([type=checkbox]):not([type=file]){background:rgba(0,0,0,.35);border:1px solid var(--glass-border);color:var(--text);border-radius:10px;padding:.6rem .8rem;font-family:inherit;font-size:.95rem}
+.form input[type=checkbox]{width:18px;height:18px;accent-color:var(--violet)}
+.form input[type=file]{color:var(--muted)}
+.admin-thumb{width:120px;border-radius:10px;margin-bottom:.4rem}
+.table-wrap{overflow:auto;padding:.4rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.55rem .6rem;border-bottom:1px solid rgba(255,255,255,.06);text-align:start;vertical-align:middle}
+th{color:var(--muted);font-weight:600}
+.actions{white-space:nowrap}
+.actions a,.actions button{margin-inline-end:.6rem;color:var(--neon);background:none;border:0;cursor:pointer;font:inherit;padding:0}
+.actions button{color:#fca5a5}
+.flash{padding:.8rem 1rem;border-radius:12px;margin-bottom:1rem;font-weight:700}
+.flash.ok{background:rgba(34,197,94,.12);color:#86efac;border:1px solid rgba(34,197,94,.3)}
+.flash.bad{background:rgba(248,113,113,.1);color:#fca5a5;border:1px solid rgba(248,113,113,.3)}
+@media (max-width:820px){.admin-wrap{grid-template-columns:1fr}.admin-side{position:static;height:auto;margin:.6rem}.admin-main{padding:1rem}}
