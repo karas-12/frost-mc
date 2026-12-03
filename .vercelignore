@@ -1,0 +1,8 @@
+.env
+.env.*
+.git
+*.log
+storage/
+config/local.php
+vendor/
+node_modules/

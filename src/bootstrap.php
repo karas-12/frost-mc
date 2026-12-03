@@ -4,18 +4,31 @@ declare(strict_types=1);
 define('ROOT', dirname(__DIR__));
 
 $config = require ROOT . '/config/config.php';
+$GLOBALS['config'] = $config; // db() and the session handler read the config from here
 
 // Errors are logged, never shown to visitors (unless APP_DEBUG=1 locally).
 ini_set('display_errors', $config['site']['debug'] ? '1' : '0');
 ini_set('log_errors', '1');
 error_reporting(E_ALL);
 
-// Secure session cookies
+require_once ROOT . '/src/db.php';
+require_once ROOT . '/src/helpers.php';
+
+// Vercel sets VERCEL=1. Its code folder is read-only and it has no shared disk,
+// so sessions are kept in the database there.
+define('IS_VERCEL', getenv('VERCEL') === '1');
+if (IS_VERCEL) {
+    require_once ROOT . '/src/session_db.php';
+    session_set_save_handler(new DbSessionHandler((int) $config['security']['session_idle']), true);
+}
+
+// Secure session cookies (HTTPS is detected behind Vercel's proxy too)
 session_name($config['security']['session_name']);
 session_set_cookie_params([
     'lifetime' => 0,
     'path'     => '/',
-    'secure'   => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'secure'   => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+                  || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'),
     'httponly' => true,
     'samesite' => 'Lax',
 ]);
@@ -29,8 +42,6 @@ if (isset($_SESSION['last_seen']) && time() - $_SESSION['last_seen'] > $config['
 }
 $_SESSION['last_seen'] = time();
 
-require_once ROOT . '/src/db.php';
-require_once ROOT . '/src/helpers.php';
 require_once ROOT . '/src/lib/discord.php';
 require_once ROOT . '/src/lib/minecraft.php';
 require_once ROOT . '/src/lib/kick.php';

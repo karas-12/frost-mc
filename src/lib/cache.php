@@ -1,7 +1,7 @@
 <?php
 // Small file cache so external services are not hit on every page view.
 function cache_get(string $key, int $ttl, callable $fetch) {
-    $dir = ROOT . '/storage/cache';
+    $dir = storage_dir() . '/cache';
     if (!is_dir($dir)) @mkdir($dir, 0755, true);
     $file = $dir . '/' . sha1($key) . '.json';
     if (is_file($file) && time() - filemtime($file) < $ttl) {

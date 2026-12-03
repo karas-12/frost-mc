@@ -121,3 +121,11 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   INDEX (ip, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- PHP sessions stored in the database (Vercel only; see src/session_db.php)
+CREATE TABLE IF NOT EXISTS sessions (
+  id VARCHAR(128) PRIMARY KEY,
+  data MEDIUMTEXT NULL,
+  expires_at INT UNSIGNED NOT NULL,
+  INDEX idx_sessions_expires (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -60,8 +60,18 @@ function require_owner(): void {
     }
 }
 
+// Writable scratch folder. On Vercel only /tmp is writable (and it is not shared between instances).
+function storage_dir(): string {
+    return getenv('VERCEL') === '1' ? sys_get_temp_dir() . '/frost-storage' : ROOT . '/storage';
+}
+
 // Upload validation: real image type check, size limit, random file name.
 function save_uploaded_image(array $file, string $subdir): ?string {
+    // Vercel's code folder is read-only and /tmp is not served publicly, so uploads cannot be kept there.
+    if (getenv('VERCEL') === '1') {
+        error_log('Image upload skipped: uploads are not supported on Vercel (use a separate file host).');
+        return null;
+    }
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) return null;
     if ($file['size'] > 3 * 1024 * 1024) return null;
     $info = @getimagesize($file['tmp_name']);

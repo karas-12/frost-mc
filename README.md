@@ -62,3 +62,20 @@ Admin access is granted only when the Discord user ID equals `DISCORD_OWNER_ID`.
 - Uploads validated by real image type and size, stored under random names, and PHP execution blocked in the uploads folder.
 - Output escaped everywhere with `e()`.
 - Errors are logged, not displayed (unless `APP_DEBUG=1`).
+
+## 6. Deploying on Vercel
+Vercel does not run PHP by itself. This project uses the community runtime `vercel-php` (set in `vercel.json`).
+
+1. Import the repo (or upload the folder) in Vercel. Framework preset: "Other". No build command.
+2. Use an **external MySQL database** (Vercel cannot host MySQL). Set `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` to it.
+3. Set the other variables from `.env.example` in Project Settings → Environment Variables, using your `*.vercel.app` (or custom) domain for `APP_URL` and `DISCORD_REDIRECT_URI`.
+4. Add `https://<your-domain>/auth/callback.php` to the Discord OAuth2 redirect list.
+5. Create the tables once: run `php scripts/install.php` locally with the same `DB_*` values, or import `database/schema.sql` into the database.
+6. Redeploy.
+
+Vercel-specific behaviour:
+- Routing is done by `vercel.json` (`.htaccess` is ignored on Vercel). Entry point: `api/index.php`.
+- Sessions are stored in the `sessions` table (`src/session_db.php`) because Vercel instances do not share files.
+- The code folder is read-only, so the cache goes to `/tmp` (refreshes after cold starts).
+- **Admin image uploads are disabled on Vercel.** Use the shared-hosting setup if you need uploads, or add an external file host (e.g. Vercel Blob) later.
+- The Minecraft status check opens a TCP connection; if Vercel blocks it, status shows "Unknown".
